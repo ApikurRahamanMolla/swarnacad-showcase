@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SwarnaCAD gallery</title><meta name="description" content="Turn SwarnaCAD jewellery models around in your browser. Software and STL files are for sale.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='20' r='9' fill='none' stroke='%23a8741a' stroke-width='4'/%3E%3Cpath d='M10 5h12l-6 7z' fill='%234a0d26'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#f4f1ef;color:#2b1019;font:17px/1.5 Georgia,serif}main{max-width:1160px;margin:auto;padding:40px 20px 60px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:0 0 12px;font-weight:400}p{max-width:60ch;margin:0 0 16px}a{color:#7a1f3d}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin:32px 0 44px}figure{margin:0}
+.s{width:100%;aspect-ratio:1;background-size:600% 500%;cursor:grab;touch-action:pan-y}.s:active{cursor:grabbing}.s:focus-visible{outline:3px solid #7a1f3d}
+figcaption{padding-top:6px}h2{font-weight:400;font-size:30px;margin:0 0 8px}
+</style></head><body><main>
+<h1>SwarnaCAD</h1><p>Jewellery models made from a typed line or a template. Drag a piece sideways to turn it, or use the arrow keys.</p>
+<div class="g" id="g"></div>
+<h2>Buy the software or a design file</h2>
+<p>This page shows pictures only. For the working software, STL files or a design of your own, write to Apikur Rahaman Molla at <a href="mailto:sameermolla12@gmail.com?subject=SwarnaCAD">sameermolla12@gmail.com</a>.</p>
+<p><a href="https://github.com/ApikurRahamanMolla/swarnacad-showcase">Features and test results on GitHub</a></p>
+</main><script>
+[['Oval halo pavé ring','oval-halo-pave'],['Rose flower ring','rose-flower-ring'],['Split band halo ring','split-band-halo'],['Peacock pendant','peacock-pendant'],['Rose pendant','rose-pendant'],['Twisted pavé ring','twisted-pave-ring'],['Mandala pendant','mandala-pendant'],['Three-stone ring','three-stone-ring']].forEach(([n,f])=>{
+  const F=document.createElement('figure'),d=document.createElement('div'),c=document.createElement('figcaption');let i=27,x=null,k=0;d.className='s';d.tabIndex=0;d.setAttribute('role','img');d.setAttribute('aria-label',n+', drag to turn');d.style.backgroundImage=`url(spins/${f}.jpg)`;c.textContent=n;
+  const show=()=>{i=(i+300)%30;d.style.backgroundPosition=`${i%6*20}% ${Math.floor(i/6)*25}%`};show();
+  d.onpointerdown=e=>{x=e.clientX;k=i;d.setPointerCapture(e.pointerId)};d.onpointermove=e=>{if(x!==null){i=k+Math.round((e.clientX-x)/9);show()}};d.onpointerup=d.onpointercancel=()=>x=null;
+  d.onkeydown=e=>{if(e.key==='ArrowRight')i++;else if(e.key==='ArrowLeft')i--;else return;e.preventDefault();show()};F.append(d,c);document.getElementById('g').append(F)});
+</script></body></html>
